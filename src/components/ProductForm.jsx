@@ -1,17 +1,13 @@
 import { useState } from 'react'
 
-function ProductForm({ proximoId, onProductoCreado, onCerrar }) {
+function ProductForm({ proximoId, onCerrar }) {
   const [nombre, setNombre] = useState('')
   const [precio, setPrecio] = useState('')
   const [stock, setStock] = useState('')
   const [imagen, setImagen] = useState(null)
-  const [enviando, setEnviando] = useState(false)
-  const [error, setError] = useState('')
 
   const handleSubmit = async (e) => {
     e.preventDefault()
-    setError('')
-    setEnviando(true)
 
     try {
       console.log('Subiendo imagen a Imgbb...')
@@ -24,11 +20,6 @@ function ProductForm({ proximoId, onProductoCreado, onCerrar }) {
         { method: 'POST', body: formData },
       )
       const resultado = await respuesta.json()
-
-      if (!resultado.success) {
-        throw new Error(resultado.error?.message || 'No se pudo subir la imagen')
-      }
-
       const urlImagen = resultado.data.url
 
       console.log('Imagen subida con éxito.')
@@ -39,12 +30,9 @@ function ProductForm({ proximoId, onProductoCreado, onCerrar }) {
       console.log('Enviando los siguientes datos COMPLETOS a la API:')
       console.log(producto)
 
-      onProductoCreado(producto)
       onCerrar()
-    } catch (err) {
-      console.error('Error al subir la imagen:', err)
-      setError(`No se pudo agregar el producto: ${err.message}`)
-      setEnviando(false)
+    } catch (error) {
+      console.error('Error al subir la imagen:', error)
     }
   }
 
@@ -70,14 +58,12 @@ function ProductForm({ proximoId, onProductoCreado, onCerrar }) {
         <input type="file" accept="image/*" onChange={(e) => setImagen(e.target.files[0])} required />
       </label>
 
-      {error && <p className="form__error">{error}</p>}
-
       <div className="form__botones">
         <button type="button" className="boton boton--secundario" onClick={onCerrar}>
           Cancelar
         </button>
-        <button type="submit" className="boton" disabled={enviando}>
-          {enviando ? 'Subiendo...' : 'Enviar'}
+        <button type="submit" className="boton">
+          Enviar
         </button>
       </div>
     </form>

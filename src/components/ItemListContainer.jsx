@@ -1,69 +1,50 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import Item from './Item.jsx'
 import ItemDetail from './ItemDetail.jsx'
 import Modal from './Modal.jsx'
-import ProductForm from './ProductForm.jsx'
+import Spinner from './Spinner.jsx'
+import MensajeError from './MensajeError.jsx'
+import { useDatos } from '../hooks/useDatos.js'
+import { obtenerProductos, obtenerProductosEnOferta } from '../services/productosService.js'
 
-function ItemListContainer() {
-  const [productos, setProductos] = useState([])
-  const [modalFormAbierto, setModalFormAbierto] = useState(false)
-  const [productoSeleccionado, setProductoSeleccionado] = useState(null)
-
-  useEffect(() => {
-    fetch('/productos.json')
-      .then((respuesta) => respuesta.json())
-      .then((data) => setProductos(data))
-      .catch((error) => console.error('Error al cargar productos:', error))
-  }, [])
-
-  const agregarProducto = (nuevo) => {
-    setProductos((actuales) => [...actuales, nuevo])
-  }
+// Con soloOfertas muestra los productos con oferta: true; si no, muestra todos
+function ItemListContainer({ titulo, soloOfertas = false }) {
+  const {
+    datos: productos,
+    cargando,
+    error,
+    recargar,
+  } = useDatos(soloOfertas ? obtenerProductosEnOferta : obtenerProductos)
+  const [seleccionado, setSeleccionado] = useState(null)
 
   return (
-    <section id="productos">
-      <div className="seccion__encabezado">
-        <h2>Productos</h2>
-        <button className="boton" onClick={() => setModalFormAbierto(true)}>
-          + Agregar producto
-        </button>
-      </div>
+    <section>
+      <h2 className="seccion__titulo">{titulo}</h2>
+
+      {cargando && <Spinner texto="Cargando productos..." />}
+      {error && <MensajeError mensaje={error} onReintentar={recargar} />}
+
+      {!cargando && !error && productos.length === 0 && (
+        <p className="mensaje">
+          {soloOfertas
+            ? 'No hay productos en oferta por el momento.'
+            : 'Todavía no hay productos cargados.'}
+        </p>
+      )}
 
       <div className="lista">
         {productos.map((producto) => (
           <Item
             key={producto.id}
-            id={producto.id}
-            nombre={producto.nombre}
-            precio={producto.precio}
-            stock={producto.stock}
-            urlImagen={producto.urlImagen}
-            onSeleccionar={() => setProductoSeleccionado(producto)}
+            producto={producto}
+            onSeleccionar={() => setSeleccionado(producto)}
           />
         ))}
       </div>
 
-      {modalFormAbierto && (
-        <Modal titulo="Agregar producto" onCerrar={() => setModalFormAbierto(false)}>
-          <h2>Nuevo producto</h2>
-          <ProductForm
-            proximoId={String(productos.length + 1)}
-            onProductoCreado={agregarProducto}
-            onCerrar={() => setModalFormAbierto(false)}
-          />
-        </Modal>
-      )}
-
-      {productoSeleccionado && (
-        <Modal
-          titulo={productoSeleccionado.nombre}
-          ancho="ancho"
-          onCerrar={() => setProductoSeleccionado(null)}
-        >
-          <ItemDetail
-            producto={productoSeleccionado}
-            onCerrar={() => setProductoSeleccionado(null)}
-          />
+      {seleccionado && (
+        <Modal titulo={seleccionado.nombre} ancho="ancho" onCerrar={() => setSeleccionado(null)}>
+          <ItemDetail producto={seleccionado} onCerrar={() => setSeleccionado(null)} />
         </Modal>
       )}
     </section>
