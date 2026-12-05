@@ -5,7 +5,7 @@ node_modules
 dist
 dist-ssr
 
-# Variables de entorno (la API key de ImgBB no se sube al repo)
+# Variables de entorno (las claves de Firebase no se suben al repo)
 .env
 .env.local
 .env.*.local
