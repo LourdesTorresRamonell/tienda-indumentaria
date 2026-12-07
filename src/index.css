@@ -971,3 +971,68 @@ h2 {
     flex: 1 1 100%;
   }
 }
+
+/* ---------- Cupón en el carrito ---------- */
+.cupon {
+  margin-top: 1.25rem;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 1px solid var(--celeste-suave);
+  border-radius: 14px;
+}
+
+.cupon__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.cupon__form label {
+  display: flex;
+  flex: 1 1 220px;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: var(--azul-noche);
+}
+
+.cupon__form input {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--celeste);
+  border-radius: 10px;
+  font: inherit;
+  text-transform: uppercase;
+}
+
+.cupon__form input:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 1px;
+}
+
+.cupon--aplicado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--celeste-claro);
+  border-color: var(--celeste);
+  color: var(--azul-noche);
+}
+
+.cupon--aplicado p {
+  margin: 0;
+}
+
+.carrito__montos {
+  text-align: right;
+}
+
+.carrito__montos p {
+  margin: 0;
+}
+
+.carrito__descuento {
+  color: var(--celeste);
+}

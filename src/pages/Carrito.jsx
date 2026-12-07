@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
+import CuponCarrito from '../components/CuponCarrito.jsx'
 import { useCarrito } from '../context/CarritoContext.jsx'
 import { formatearPrecio } from '../utils/formato.js'
 import { imagenAlternativa } from '../utils/imagen.js'
 
 function Carrito() {
-  const { items, eliminar, vaciar, totalUnidades, totalPrecio } = useCarrito()
+  const { items, cupon, eliminar, vaciar, totalUnidades, subtotal, montoDescuento, totalPrecio } =
+    useCarrito()
 
   if (items.length === 0) {
     return (
@@ -50,13 +52,25 @@ function Carrito() {
         ))}
       </ul>
 
+      <CuponCarrito />
+
       <div className="carrito__total">
         <p>
           {totalUnidades} {totalUnidades === 1 ? 'producto' : 'productos'}
         </p>
-        <p>
-          Total: <strong>{formatearPrecio(totalPrecio)}</strong>
-        </p>
+        <div className="carrito__montos">
+          {cupon && (
+            <>
+              <p>Subtotal: {formatearPrecio(subtotal)}</p>
+              <p className="carrito__descuento">
+                Descuento ({cupon.codigo} - {cupon.descuento}%): -{formatearPrecio(montoDescuento)}
+              </p>
+            </>
+          )}
+          <p>
+            Total: <strong>{formatearPrecio(totalPrecio)}</strong>
+          </p>
+        </div>
       </div>
     </section>
   )

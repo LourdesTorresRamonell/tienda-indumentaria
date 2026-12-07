@@ -4,6 +4,7 @@ const CarritoContext = createContext(null)
 
 export function CarritoProvider({ children }) {
   const [items, setItems] = useState([])
+  const [cupon, setCupon] = useState(null) // { codigo, descuento (%) }
 
   // Unidades de un producto en el carrito, sumando todos sus talles (el stock es por producto)
   const cantidadEnCarrito = (id) =>
@@ -41,14 +42,35 @@ export function CarritoProvider({ children }) {
 
   const eliminar = (clave) => setItems((actuales) => actuales.filter((item) => item.clave !== clave))
 
-  const vaciar = () => setItems([])
+  const vaciar = () => {
+    setItems([])
+    setCupon(null)
+  }
+
+  const aplicarCupon = (nuevoCupon) => setCupon(nuevoCupon)
+  const quitarCupon = () => setCupon(null)
 
   const totalUnidades = items.reduce((suma, item) => suma + item.cantidad, 0)
-  const totalPrecio = items.reduce((suma, item) => suma + item.precio * item.cantidad, 0)
+  const subtotal = items.reduce((suma, item) => suma + item.precio * item.cantidad, 0)
+  const montoDescuento = cupon ? Math.round((subtotal * cupon.descuento) / 100) : 0
+  const totalPrecio = subtotal - montoDescuento
 
   return (
     <CarritoContext.Provider
-      value={{ items, agregar, eliminar, vaciar, cantidadEnCarrito, totalUnidades, totalPrecio }}
+      value={{
+        items,
+        cupon,
+        agregar,
+        eliminar,
+        vaciar,
+        aplicarCupon,
+        quitarCupon,
+        cantidadEnCarrito,
+        totalUnidades,
+        subtotal,
+        montoDescuento,
+        totalPrecio,
+      }}
     >
       {children}
     </CarritoContext.Provider>

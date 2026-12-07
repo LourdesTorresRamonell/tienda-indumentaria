@@ -12,6 +12,7 @@ const MENSAJES = {
   'auth/too-many-requests': 'Demasiados intentos. Esperá unos minutos e intentá de nuevo.',
   'auth/network-request-failed': 'No hay conexión. Revisá tu internet e intentá de nuevo.',
   'cupon/duplicado': 'Ya existe un cupón con ese código.',
+  'cupon/invalido': 'El cupón no existe o no es válido.',
 }
 
 // Errores que provoca el usuario (clave incorrecta, cupón repetido...): se muestran en pantalla pero no se registran en la consola
@@ -23,6 +24,7 @@ const ERRORES_DEL_USUARIO = [
   'auth/email-already-in-use',
   'auth/weak-password',
   'cupon/duplicado',
+  'cupon/invalido',
 ]
 
 export function mensajeError(error) {
