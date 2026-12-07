@@ -216,7 +216,7 @@ El archivo `public/_redirects` hace que al recargar o abrir directamente rutas c
 
 | Email | Contraseña |
 | ----- | ---------- |
-| _completar_ | _completar_ |
+|admin@morganstrauss.com| User123 |
 
 ## Compatibilidad
 
