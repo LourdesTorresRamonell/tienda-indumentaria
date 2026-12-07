@@ -7,7 +7,7 @@ Tienda online de remeras con diseños únicos, hecha con **React + Vite + JavaSc
 - **Inicio:** muestra los productos en oferta (`oferta: true`) leídos desde Firestore.
 - **Productos:** muestra todos los productos del catálogo. Cada producto se puede abrir para ver su detalle y agregar al carrito.
 - **Nosotros:** muestra el equipo, leído desde Firestore.
-- **Carrito (Context API):** agregar desde la card del producto (sin superar el stock), eliminar un producto y vaciar el carrito.
+- **Carrito (Context API):** elegir el talle (S, M, L, XL, XXL o XXXL) y agregar desde la card del producto (sin superar el stock), eliminar un producto y vaciar el carrito. El mismo producto en distintos talles aparece como líneas separadas.
 - **Login y registro (Firebase Authentication)** con `AuthContext`.
 - **Rutas protegidas:**
   - `/perfil`: solo usuarios con sesión iniciada.
@@ -82,7 +82,7 @@ React 18 · Vite 5 · React Router 6 · Firebase (Firestore + Authentication) ·
    | `VITE_FIREBASE_STORAGE_BUCKET`      | `storageBucket`           |
    | `VITE_FIREBASE_MESSAGING_SENDER_ID` | `messagingSenderId`       |
    | `VITE_FIREBASE_APP_ID`              | `appId`                   |
-   | `VITE_ADMIN_EMAIL`                  | el email del administrador |
+   | `VITE_ADMIN_EMAIL`                  | el email del administrador (lo elegís vos) |
 
 ### 3. Crear el usuario administrador
 
@@ -142,7 +142,7 @@ La imagen de un producto puede ser una URL de la web (`https://.../imagen.webp`)
 ## Validaciones
 
 - **Producto:** nombre obligatorio (mínimo 3 caracteres), precio mayor a 0, stock entero mayor o igual a 0, imagen obligatoria (URL o ruta que empiece con `/`).
-- **Carrito:** no se puede agregar más cantidad que el stock disponible.
+- **Carrito:** hay que elegir un talle para agregar, y no se puede agregar más cantidad que el stock disponible (el stock es por producto y se comparte entre todos los talles).
 - **Cupón:** código de 3 a 15 letras o números, sin repetir; descuento entero entre 1 y 100.
 - **Login y registro:** nombre, email y contraseña de al menos 6 caracteres. Los errores de Firebase se muestran traducidos.
 
@@ -216,7 +216,7 @@ El archivo `public/_redirects` hace que al recargar o abrir directamente rutas c
 
 | Email | Contraseña |
 | ----- | ---------- |
-|admin@morganstrauss.com| User123 |
+| admin@morganstrauss.com| User123 |
 
 ## Compatibilidad
 

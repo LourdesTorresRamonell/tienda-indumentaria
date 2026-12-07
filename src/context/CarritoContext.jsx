@@ -5,26 +5,32 @@ const CarritoContext = createContext(null)
 export function CarritoProvider({ children }) {
   const [items, setItems] = useState([])
 
-  const cantidadEnCarrito = (id) => items.find((item) => item.id === id)?.cantidad ?? 0
+  // Unidades de un producto en el carrito, sumando todos sus talles (el stock es por producto)
+  const cantidadEnCarrito = (id) =>
+    items.filter((item) => item.id === id).reduce((suma, item) => suma + item.cantidad, 0)
 
-  // Agrega una unidad. No deja superar el stock disponible. Devuelve true si se agregó.
-  const agregar = (producto) => {
-    if (cantidadEnCarrito(producto.id) >= Number(producto.stock)) return false
+  // Agrega una unidad del talle elegido. No deja superar el stock disponible. Devuelve true si se agregó.
+  // El mismo producto en distintos talles se guarda como líneas separadas.
+  const agregar = (producto, talle) => {
+    if (!talle || cantidadEnCarrito(producto.id) >= Number(producto.stock)) return false
+
+    const clave = `${producto.id}-${talle}`
 
     setItems((actuales) => {
-      const existente = actuales.find((item) => item.id === producto.id)
+      const existente = actuales.find((item) => item.clave === clave)
       if (existente) {
         return actuales.map((item) =>
-          item.id === producto.id ? { ...item, cantidad: item.cantidad + 1 } : item,
+          item.clave === clave ? { ...item, cantidad: item.cantidad + 1 } : item,
         )
       }
       return [
         ...actuales,
         {
+          clave,
           id: producto.id,
+          talle,
           nombre: producto.nombre,
           precio: Number(producto.precio),
-          stock: Number(producto.stock),
           urlImagen: producto.urlImagen,
           cantidad: 1,
         },
@@ -33,7 +39,7 @@ export function CarritoProvider({ children }) {
     return true
   }
 
-  const eliminar = (id) => setItems((actuales) => actuales.filter((item) => item.id !== id))
+  const eliminar = (clave) => setItems((actuales) => actuales.filter((item) => item.clave !== clave))
 
   const vaciar = () => setItems([])
 

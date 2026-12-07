@@ -29,10 +29,11 @@ function Carrito() {
 
       <ul className="filas">
         {items.map((item) => (
-          <li className="fila" key={item.id}>
+          <li className="fila" key={item.clave}>
             <img className="fila__img" src={item.urlImagen} alt={item.nombre} onError={imagenAlternativa} />
             <div className="fila__info">
               <h3>{item.nombre}</h3>
+              <p>Talle: {item.talle}</p>
               <p>
                 {formatearPrecio(item.precio)} × {item.cantidad}
               </p>
@@ -41,7 +42,7 @@ function Carrito() {
             <button
               type="button"
               className="boton boton--secundario boton--chico"
-              onClick={() => eliminar(item.id)}
+              onClick={() => eliminar(item.clave)}
             >
               Eliminar
             </button>
@@ -50,7 +51,9 @@ function Carrito() {
       </ul>
 
       <div className="carrito__total">
-        <p>{totalUnidades} {totalUnidades === 1 ? 'producto' : 'productos'}</p>
+        <p>
+          {totalUnidades} {totalUnidades === 1 ? 'producto' : 'productos'}
+        </p>
         <p>
           Total: <strong>{formatearPrecio(totalPrecio)}</strong>
         </p>

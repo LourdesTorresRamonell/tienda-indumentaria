@@ -406,6 +406,60 @@ h2 {
   text-align: center;
 }
 
+.agregar__aviso {
+  color: var(--error);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* ---------- Talles ---------- */
+.talles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.talles__titulo {
+  flex: 1 1 100%;
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.talle {
+  min-width: 2.2rem;
+  padding: 0.3rem 0.5rem;
+  background: #fff;
+  color: var(--azul-profundo);
+  border: 1.5px solid var(--celeste);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.talle:hover {
+  background: var(--celeste-claro);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(11, 18, 32, 0.15);
+}
+
+.talle:focus-visible {
+  outline: 3px solid var(--celeste);
+  outline-offset: 2px;
+}
+
+.talle--activo,
+.talle--activo:hover {
+  background: var(--azul-noche);
+  border-color: var(--azul-noche);
+  color: #fff;
+}
+
 /* ---------- Modal ---------- */
 .modal__fondo {
   position: fixed;
